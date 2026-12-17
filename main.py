@@ -4,7 +4,7 @@ pygame.init()
 
 # Fenster
 RESOLUTION = (1024, 768)
-pygame.display.set_mode(RESOLUTION)
+Fenster = pygame.display.set_mode(RESOLUTION)
 
 # Game loop
 while True:
@@ -13,4 +13,8 @@ while True:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             exit()
+
+    Fenster.fill("silver")
+
+    pygame.display.flip()
     
