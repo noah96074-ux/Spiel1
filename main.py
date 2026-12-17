@@ -6,6 +6,9 @@ pygame.init()
 RESOLUTION = (1024, 768)
 Fenster = pygame.display.set_mode(RESOLUTION)
 
+#Player
+Player = pygame.Rect(0, 0, 100, 100)
+
 # Game loop
 while True:
 
@@ -14,7 +17,11 @@ while True:
         if event.type == pygame.QUIT:
             exit()
 
-    Fenster.fill("silver")
-
+    # Rendern
+    Fenster.fill("darkcyan")
+    pygame.draw.rect(Fenster, (0, 255, 150), Player )
     pygame.display.flip()
+
     
+
+
