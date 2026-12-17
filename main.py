@@ -3,11 +3,12 @@ import pygame
 pygame.init()
 
 # Fenster
-RESOLUTION = (1024, 768)
+RESOLUTION = WIDTH, HEIGHT = (1024, 768)
 Fenster = pygame.display.set_mode(RESOLUTION)
-
+ 
 #Player
-Player = pygame.Rect(0, 0, 100, 100)
+w, h = 200, 200
+Player = pygame.Rect((WIDTH-w)//2, (HEIGHT-h)//2, w, h)
 
 # Game loop
 while True:
@@ -19,7 +20,14 @@ while True:
 
     # Rendern
     Fenster.fill("darkcyan")
-    pygame.draw.rect(Fenster, (0, 255, 150), Player )
+
+    
+    Rot = 255
+
+    pygame.draw.rect(Fenster, (Rot, 150, 150), Player )
+    Rot = Rot + 1 
+    if Rot == 255:
+        Rot = 0
     pygame.display.flip()
 
     
