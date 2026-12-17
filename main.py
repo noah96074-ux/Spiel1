@@ -1,5 +1,6 @@
 import pygame
 import random
+import sys
 
 pygame.init()
 
@@ -25,13 +26,24 @@ while True:
         if event.type == pygame.QUIT:
             exit()
 
+    #Bewegung des Spielers
+        elif event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_LEFT:
+                Player.x -= 10
+            elif event.key == pygame.K_RIGHT:
+                Player.x += 10
+            elif event.key == pygame.K_UP:
+                Player.y -= 10
+            elif event.key == pygame.K_DOWN:
+                Player.y += 10
+
     # Rendern
     Fenster.fill("darkcyan")
 
     pygame.draw.rect(Fenster, (red, green, blue), Player)
     pygame.display.flip()
 
-    #Farbe zufällig ändern
+    #Farbe des Spielers zufällig ändern
     if delay % 100 == 0:
         red = red + random.randint(0, 5)
         green = red + random.randint(0, 5)
@@ -39,9 +51,9 @@ while True:
 
     if red > 250:
         red = random.randint(0, 200)
-    elif green > 245: 
+    if green > 245: 
         green = random.randint(0, 200)
-    elif blue > 240:
+    if blue > 240:
         blue = random.randint(0, 200)      
 
     delay = delay + 1
